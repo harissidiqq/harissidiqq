@@ -1,31 +1,93 @@
-# Portofolio Website (Single Page)
+# Haris Sidiq Permana — Personal Portfolio
 
-Next.js (App Router) · TypeScript · Tailwind CSS · Lucide Icons
+A personal portfolio website showcasing my background, skills, experiences, and projects in Information Technology.
 
-## Menjalankan
+Built to present my journey as a final-year Information Systems undergraduate with an interest in IT Support, Web Development, Data Analytics, and UI/UX Design.
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React
+
+## Features
+
+- Single-page portfolio layout
+- Responsive design
+- Bilingual content (Indonesian & English)
+- About Me and Skills sections
+- Experience and Education
+- Project showcase with interactive details
+- Contact section
+
+## Getting Started
+
+Clone this repository:
+
+```bash
+git clone https://github.com/harissidiqq/harissidiqq.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd harissidiqq
+```
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Run the development server:
+
+```bash
 npm run dev
 ```
 
-Buka http://localhost:3000
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Mengubah konten
+## Project Structure
 
-- Semua teks, proyek, pengalaman, dan tautan: `data/portfolio.ts`
-- Foto: taruh di `public/` lalu ubah `photo` di `data/portfolio.ts`
-- CV: `public/cv.pdf`
-
-## Struktur
-
-```
+```text
 app/
-  layout.tsx            Font, Navbar, Footer
-  page.tsx              Menyusun semua bagian dalam satu halaman
+  layout.tsx
+  page.tsx
+  globals.css
+
 components/
-  Navbar.tsx            Navbar sticky, shortcut ke bagian, garis biru bergerak
-  Section.tsx           Pembungkus bagian (id untuk shortcut)
-  sections/             Hero, About, Skills, Experience, Projects, Education, Contact
-data/portfolio.ts       Sumber konten
+  Navbar.tsx
+  Section.tsx
+  sections/
+    Hero.tsx
+    About.tsx
+    Skills.tsx
+    Experience.tsx
+    Projects.tsx
+    Education.tsx
+    Contact.tsx
+
+data/
+  portfolio.ts
+
+public/
+  images/
+  cv.pdf
 ```
+
+## Customization
+
+- **Content:** Update `data/portfolio.ts`.
+- **Images:** Add images to the `public/` directory.
+- **CV:** Place your CV file in `public/cv.pdf`.
+- **Styling:** Customize the design through Tailwind CSS classes and `app/globals.css`.
+
+## Contact
+
+- **GitHub:** [@harissidiqq](https://github.com/harissidiqq)
+
+---
+
+*Designed and developed by Haris Sidiq Permana.*
