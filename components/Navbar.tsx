@@ -17,7 +17,7 @@ export default function Navbar() {
 
   const isActive = (href: string) => href === active;
 
-  // Menu aktif mengikuti bagian yang sedang terlihat saat halaman digulir
+// Menu aktif mengikuti bagian yang sedang terlihat saat halaman digulir
   useEffect(() => {
     const sections = navItems
       .map((item) => document.querySelector<HTMLElement>(item.href))
@@ -54,15 +54,14 @@ export default function Navbar() {
     [active]
   );
 
-  // Ukur ulang saat menu aktif berubah, ukuran layar berubah, atau bahasa berganti
-  // (panjang teks menu berbeda di tiap bahasa, jadi posisi garis harus dihitung ulang)
   useEffect(() => {
     moveTo();
     const onResize = () => moveTo();
     window.addEventListener("resize", onResize);
     document.fonts?.ready.then(() => moveTo());
     return () => window.removeEventListener("resize", onResize);
-  }, [moveTo, t]);
+  }, [moveTo]);
+
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur-lg">
