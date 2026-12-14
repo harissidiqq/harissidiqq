@@ -19,59 +19,21 @@ export default function Navbar() {
 
   // Menu aktif mengikuti bagian yang sedang terlihat saat halaman digulir
   useEffect(() => {
-  const sections = navItems
-    .map((item) => document.querySelector<HTMLElement>(item.href))
-    .filter((el): el is HTMLElement => el !== null);
+    const sections = navItems
+      .map((item) => document.querySelector<HTMLElement>(item.href))
+      .filter((el): el is HTMLElement => el !== null);
 
-  const isAtBottom = () =>
-    window.innerHeight + window.scrollY >=
-    document.documentElement.scrollHeight - 2;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      // Jika sudah mencapai bagian paling bawah halaman,
-      // aktifkan menu Contact
-      if (isAtBottom()) {
-        setActive("#contact");
-        return;
-      }
-
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActive(`#${entry.target.id}`);
-        }
-      });
-    },
-    { rootMargin: "-40% 0px -55% 0px" }
-  );
-
-  sections.forEach((section) => observer.observe(section));
-
-  // Deteksi ketika pengguna mencapai bagian paling bawah halaman
-  const handleScroll = () => {
-  if (isAtBottom()) {
-    setActive("#contact");
-  } else {
-    const education = document.querySelector<HTMLElement>("#education");
-    const contact = document.querySelector<HTMLElement>("#contact");
-
-    if (education && contact) {
-      const educationTop = education.getBoundingClientRect().top;
-      const contactTop = contact.getBoundingClientRect().top;
-
-      if (contactTop > window.innerHeight * 0.6) {
-        setActive("#education");
-      }
-    }
-  }
-};
-
-  window.addEventListener("scroll", handleScroll, { passive: true });
-
-  return () => {
-    observer.disconnect();
-    window.removeEventListener("scroll", handleScroll);
-  };
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   // Pindahkan garis biru ke menu tertentu. Tanpa argumen, kembali ke menu aktif.
