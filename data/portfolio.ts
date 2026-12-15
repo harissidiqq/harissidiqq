@@ -303,9 +303,9 @@ export const projects: Project[] = [
     },
     stack: ["Black Box Testing", "Functional Testing", "Test Case Design", "Software Quality Assurance",
     "Canva"],
-    images: ["/Lapor Semar/Lapor Semar - AWP.png", 
-      "/lapor semar/Tujuan, Sasaran, Fitur.jpg",
-      "/lapor semar/Bug Detect.jpg"
+    images: ["/Lapor Semar/Lapor Semar - AWP.jpg", 
+      "/Lapor Semar/Tujuan, Sasaran, Fitur.jpg",
+      "/Lapor Semar/Bug Detect.jpg"
     ],
     demo: "https://canva.link/gy9b4kdngusd2p9",
   },
