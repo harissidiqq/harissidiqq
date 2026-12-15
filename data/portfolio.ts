@@ -287,7 +287,6 @@ export const projects: Project[] = [
     ],
     images: ["/Trekara/Trekara homepage.jpg", 
       "/Trekara/Login.jpg",
-      "/Trekara/Admin dashboard.jpg",
       "/Trekara/Product Trekara.jpg",
     ],
   },
