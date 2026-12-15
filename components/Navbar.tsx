@@ -62,7 +62,6 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", onResize);
   }, [moveTo]);
 
-
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur-lg">
       <div className="page-container flex h-[4.8rem] items-center justify-start gap-8">
